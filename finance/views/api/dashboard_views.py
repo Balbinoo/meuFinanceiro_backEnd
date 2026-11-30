@@ -6,7 +6,7 @@ from django.db.models.functions import TruncMonth
 from django.utils import timezone
 from django.db.models import Sum
 from datetime import date, timedelta
-from ..models import Account, Income, Expense, Goal
+from ...models import Account, Income, Expense, Goal
 
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])

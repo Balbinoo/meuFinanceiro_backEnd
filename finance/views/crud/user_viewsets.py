@@ -1,10 +1,9 @@
 from rest_framework import viewsets, generics
 from rest_framework.permissions import IsAuthenticated, AllowAny
-from ..models import User
-from ..serializers import UserSerializer, RegisterSerializer
+from ...models import User
+from ...serializers import UserSerializer, RegisterSerializer
 
 from rest_framework.permissions import IsAuthenticated
-
 
 class UserViewSet(viewsets.ModelViewSet):
     serializer_class = UserSerializer

@@ -3,10 +3,18 @@ from rest_framework_simplejwt.views import (
     TokenObtainPairView, TokenRefreshView,
 )
 from django.urls import path, include
-from finance.views.dashboard_views import last_monthly_expense, last_monthly_income
-from .views._init_ import ExpenseViewSet, IncomeViewSet, GoalViewSet, AccountViewSet, UserViewSet, RegisterView, total_balance, monthly_income, monthly_expense, monthly_summary, expense_categories, recent_transactions, goals,total_accounts,user_name
-from finance.views.transactions_views import  get_all_categories, getAllTransactions, get_accounts_list,get_last_five_months,getIncomeFiltered, getExpenseFiltered
-from finance.views.economy_views import get_expense_categories_filter, get_total_balance_filtered, get_top_expenses
+
+from .views.crud.user_viewsets import UserViewSet, RegisterView
+from .views.crud.expense_viewsets import ExpenseViewSet
+from .views.crud.income_viewsets import IncomeViewSet
+from .views.crud.goal_viewsets import GoalViewSet
+from .views.crud.account_viewsets import AccountViewSet
+
+from .views.api.dashboard_views import user_name, total_balance, total_accounts, monthly_income, monthly_expense, last_monthly_expense, last_monthly_income, last_monthly_expense, last_monthly_income, monthly_summary, expense_categories, recent_transactions, goals
+
+from .views.api.transactions_views import  getIncomeFiltered, getExpenseFiltered, getAllTransactions, get_accounts_list,get_last_five_months,get_all_categories
+
+from .views.api.economy_views import  get_total_balance_filtered, get_top_expenses, get_expense_categories_filter
 
 router = DefaultRouter()
 router.register("expenses", ExpenseViewSet, basename="expense")

@@ -5,7 +5,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from django.db.models.functions import Coalesce
 from django.db.models import Q , Sum, Count
-from ..models import Account, Expense
+from ...models import Account, Expense
 from django.db.models import DecimalField
 from decimal import Decimal
 

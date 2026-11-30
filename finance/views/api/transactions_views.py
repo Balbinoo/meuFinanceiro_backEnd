@@ -6,7 +6,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.pagination import PageNumberPagination
 from django.db.models import Q, F, Value, CharField, Sum, Count
-from ..models import Account, Income, Expense
+from ...models import Account, Income, Expense
 from django.utils import timezone
 
 @api_view(["GET"])

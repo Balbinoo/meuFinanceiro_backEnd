@@ -1,14 +1,14 @@
 from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticated
-from ..models import  Account
-from ..serializers import AccountSerializer
+from ...models import  Income
+from ...serializers import IncomeSerializer
 
-class AccountViewSet(viewsets.ModelViewSet):
-    serializer_class = AccountSerializer
+class IncomeViewSet(viewsets.ModelViewSet):
+    serializer_class = IncomeSerializer
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        return Account.objects.filter(
+        return Income.objects.filter(
             user=self.request.user,
             deleted_at__isnull=True,
         )
