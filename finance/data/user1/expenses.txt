@@ -29,7 +29,6 @@ INSERT INTO finance_expense VALUES (12, 'Posto Shell', 'Abastecimento de combust
 
 INSERT INTO finance_expense VALUES (13, 'Restaurante Sabor Caseiro', 'Almoço com a família', 'Food', 'Variable', '2026-10-28', 112.50, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 2, 1);
 
-######################
 
 INSERT INTO finance_expense VALUES (14, 'Atacadão', 'Compras do mês', 'Food', 'Variable', '2026-09-02', 420.50, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 2, 1);
 
@@ -51,7 +50,6 @@ INSERT INTO finance_expense VALUES (22, 'Posto Shell', 'Abastecimento do carro',
 
 INSERT INTO finance_expense VALUES (23, 'Restaurante Sabor Caseiro', 'Almoço de domingo', 'Food', 'Variable', '2026-09-27', 75.50, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 2, 1);
 
-################
 
 INSERT INTO finance_expense VALUES (24, 'Supermercado BH', 'Compras de supermercado', 'Food', 'Variable', '2026-08-02', 315.80, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 2, 1);
 
@@ -73,7 +71,6 @@ INSERT INTO finance_expense VALUES (32, 'Posto Ipiranga', 'Abastecimento de comb
 
 INSERT INTO finance_expense VALUES (33, 'Restaurante Sabor Caseiro', 'Jantar com amigos', 'Food', 'Variable', '2026-08-28', 98.50, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 2, 1);
 
-######################
 
 INSERT INTO finance_expense VALUES (34, 'Carrefour', 'Compras do supermercado', 'Food', 'Variable', '2026-07-02', 368.90, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 2, 1);
 
@@ -95,7 +92,6 @@ INSERT INTO finance_expense VALUES (42, 'Posto Shell', 'Abastecimento de combust
 
 INSERT INTO finance_expense VALUES (43, 'Restaurante Madero', 'Almoço com amigos', 'Food', 'Variable', '2026-07-28', 135.50, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 1, 1);
 
-###########################
 
 INSERT INTO finance_expense VALUES (44, 'Atacadão', 'Compras do supermercado', 'Food', 'Variable', '2026-06-02', 395.80, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 1, 1);
 
@@ -117,7 +113,6 @@ INSERT INTO finance_expense VALUES (52, 'Posto Ipiranga', 'Abastecimento de comb
 
 INSERT INTO finance_expense VALUES (53, 'Restaurante Sabor Caseiro', 'Almoço com a família', 'Food', 'Variable', '2026-06-27', 95.50, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 1, 1);
 
-#########################
 
 INSERT INTO finance_expense VALUES (54, 'Carrefour', 'Compras do supermercado', 'Food', 'Variable', '2026-05-02', 342.80, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 1, 1);
 
@@ -159,3 +154,25 @@ INSERT INTO finance_expense VALUES (71, 'Enel', 'Conta de energia elétrica', 'H
 INSERT INTO finance_expense VALUES (72, 'Posto Shell', 'Abastecimento de combustível', 'Transport', 'Variable', '2026-11-23', 245.00, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 1, 1);
 
 INSERT INTO finance_expense VALUES (73, 'Restaurante Madero', 'Jantar com amigos', 'Food', 'Variable', '2026-11-27', 148.50, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 1, 1);
+
+INSERT INTO finance_expense VALUES (74, 'Carrefour', 'Compras do supermercado', 'Food', 'Variable', '2026-12-02', 438.90, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 1, 1);
+
+INSERT INTO finance_expense VALUES (75, 'Uber', 'Corridas durante a semana', 'Transport', 'Variable', '2026-12-04', 96.50, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 1, 1);
+
+INSERT INTO finance_expense VALUES (76, 'Imobiliária Central', 'Aluguel mensal', 'Housing', 'Fixed', '2026-12-05', 1450.00, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 1, 1);
+
+INSERT INTO finance_expense VALUES (77, 'Drogasil', 'Compra de medicamentos', 'Health', 'Variable', '2026-12-08', 132.80, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 1, 1);
+
+INSERT INTO finance_expense VALUES (78, 'Udemy', 'Curso de desenvolvimento Django', 'Education', 'Variable', '2026-12-10', 129.90, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 1, 1);
+
+INSERT INTO finance_expense VALUES (79, 'Netflix', 'Assinatura mensal', 'Entertainment', 'Fixed', '2026-12-13', 39.90, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 1, 1);
+
+INSERT INTO finance_expense VALUES (80, 'Renner', 'Compra de roupas de verão', 'Shopping', 'Variable', '2026-12-16', 299.90, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 1, 1);
+
+INSERT INTO finance_expense VALUES (81, 'Enel', 'Conta de energia elétrica', 'Housing', 'Fixed', '2026-12-19', 192.40, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 1, 1);
+
+INSERT INTO finance_expense VALUES (82, 'Posto Shell', 'Abastecimento de combustível', 'Transport', 'Variable', '2026-12-23', 238.00, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 1, 1);
+
+INSERT INTO finance_expense VALUES (83, 'Restaurante Madero', 'Jantar de confraternização', 'Food', 'Variable', '2026-12-27', 156.80, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 1, 1);
+
+
