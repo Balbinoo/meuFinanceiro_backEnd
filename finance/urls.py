@@ -10,6 +10,8 @@ from .views.crud.income_viewsets import IncomeViewSet
 from .views.crud.goal_viewsets import GoalViewSet
 from .views.crud.account_viewsets import AccountViewSet
 
+from .views.api.expense_views import expectedMonthExpenses, expectedFixedExpenses,expectedVariableExpenses,fixedExpenses
+
 from .views.api.dashboard_views import user_name, total_balance, total_accounts, monthly_income, monthly_expense, last_monthly_expense, last_monthly_income, last_monthly_expense, last_monthly_income, monthly_summary, expense_categories, recent_transactions, goals
 
 from .views.api.transactions_views import  getIncomeFiltered, getExpenseFiltered, getAllTransactions, get_accounts_list,get_last_five_months,get_all_categories
@@ -52,5 +54,12 @@ urlpatterns = [
     path("economy/balance_filtered/", get_total_balance_filtered, name="total_balance_filtered"),
     path("economy/expense_categories/",get_expense_categories_filter, name="get_expense_categories_filter"),
     path("economy/top_expenses/",get_top_expenses, name="get_top_expenses"),
+
+    path("expenses_page/expected_expenses/", expectedMonthExpenses, name="expectedMonthExpenses"),
+    path("expenses_page/expected_fixed/",expectedFixedExpenses, name="expectedFixedExpenses"),
+    path("expenses_page/expected_variable/",expectedVariableExpenses, name="expectedVariableExpenses"),
+
+    path("expenses_page/fixed_expenses/",fixedExpenses, name="fixedExpenses")
+
 
 ]
