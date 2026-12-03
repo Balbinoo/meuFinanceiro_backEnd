@@ -12,7 +12,6 @@ class Expense(models.Model):
         EDUCATION = "Education", "Education"
         ENTERTAINMENT = "Entertainment", "Entertainment"
         SHOPPING = "Shopping", "Shopping"
-        OTHER = "Other", "Other"
 
     class ExpenseType(models.TextChoices):
         FIXED = "Fixed", "Fixed"

@@ -207,3 +207,80 @@ def fixedExpenses(request):
     return Response({
         "fixed_expenses": list(expenses)
     })
+
+def subtract_months(date_value, months):
+    month = date_value.month - months
+    year = date_value.year
+
+    while month <= 0:
+        month += 12
+        year -= 1
+
+    while month > 12:
+        month -= 12
+        year += 1
+
+    return date(year, month, 1)
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def expensesByCategory(request):
+
+    current_month = timezone.localdate().replace(day=1)
+
+    first_month = subtract_months(current_month, 4)
+
+    # Consulta agrupada por categoria, ano e mês
+    expenses = Expense.objects.filter(
+        user=request.user,
+        deleted_at__isnull=True,
+        date__gte=first_month,
+        date__lt=subtract_months(current_month, -1),
+    ).values(
+        "category",
+        "date__year",
+        "date__month",
+    ).annotate(
+        total=Sum("amount")
+    )
+
+    # Criar os últimos 5 meses dinamicamente
+    months = []
+
+    for i in range(5):
+        month_date = subtract_months(current_month, i)
+
+        months.append({
+            "key": month_date.strftime("%Y-%m"),
+            "label": month_date.strftime("%B").capitalize(),
+        })
+
+    # Inicializar todas as categorias com valores zerados
+    result = {
+        category: {
+            month["key"]: Decimal("0.00")
+            for month in months
+        }
+        for category in Expense.Category.values
+    }
+
+    # Inserir os totais encontrados
+    for expense in expenses:
+        month_key = (
+            f'{expense["date__year"]}-'
+            f'{expense["date__month"]:02d}'
+        )
+
+        result[expense["category"]][month_key] = expense["total"]
+
+    return Response({
+        "months": months,
+        "variable_expenses": {
+            category: {
+                month: float(total)
+                for month, total in values.items()
+            }
+            for category, values in result.items()
+        }
+    })
