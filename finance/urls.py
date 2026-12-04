@@ -10,7 +10,7 @@ from .views.crud.income_viewsets import IncomeViewSet
 from .views.crud.goal_viewsets import GoalViewSet
 from .views.crud.account_viewsets import AccountViewSet
 
-from .views.api.expense_views import expectedMonthExpenses, expectedFixedExpenses,expectedVariableExpenses,fixedExpenses,expensesByCategory
+from .views.api.expense_views import expectedMonthExpenses, expectedFixedExpenses,expectedVariableExpenses,fixedExpenses,expensesByCategory, variableExpenses
 
 
 from .views.api.dashboard_views import user_name, total_balance, total_accounts, monthly_income, monthly_expense, last_monthly_expense, last_monthly_income, last_monthly_expense, last_monthly_income, monthly_summary, expense_categories, recent_transactions, goals
@@ -61,7 +61,9 @@ urlpatterns = [
     path("expenses_page/expected_variable/",expectedVariableExpenses, name="expectedVariableExpenses"),
 
     path("expenses_page/fixed_expenses/",fixedExpenses, name="fixedExpenses"),
-    path("expenses_page/expenses_by_category/",expensesByCategory, name="variableExpenses")
+    path("expenses_page/expenses_by_category/",expensesByCategory, name="expensesByCategory"),
+
+   path("expenses_page/variable_expenses/",variableExpenses, name="variableExpenses")
 
 
 ]

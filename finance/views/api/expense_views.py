@@ -4,6 +4,7 @@ from decimal import Decimal
 import datetime
 from datetime import datetime
 
+from django.db.models.functions import TruncMonth
 from django.db.models import Sum,F
 from django.utils import timezone
 
@@ -13,6 +14,7 @@ from rest_framework.response import Response
 
 from finance.models import Expense
 
+from datetime import date
 
 def subtract_months(date_value, months):
     month = date_value.month - months
@@ -276,11 +278,57 @@ def expensesByCategory(request):
 
     return Response({
         "months": months,
-        "variable_expenses": {
+        "expenses": {
             category: {
                 month: float(total)
                 for month, total in values.items()
             }
             for category, values in result.items()
         }
+    })
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def variableExpenses(request):
+    current_month = timezone.localdate().replace(day=1)
+
+    # Primeiro mês do intervalo: mês atual - 4 meses
+    first_month = subtract_months(current_month, 3)
+
+    expenses = (
+        Expense.objects.filter(
+            user=request.user,
+            deleted_at__isnull=True,
+            type=Expense.ExpenseType.VARIABLE,
+            date__gte=first_month,
+            date__lt=subtract_months(current_month, -1),
+        )
+        .annotate(month=TruncMonth("date"))
+        .values("month")
+        .annotate(total=Sum("amount"))
+        .order_by("month")
+    )
+
+    # Inicializa os cinco meses com zero
+    monthly_totals = {}
+
+    for i in range(4):
+        month = subtract_months(current_month, 3 - i)
+        key = month.strftime("%Y-%m")
+
+        monthly_totals[key] = {
+            "month": month.strftime("%b"),
+            "year": month.year,
+            "total": 0,
+        }
+
+    # Preenche os valores encontrados no banco
+    for expense in expenses:
+        key = expense["month"].strftime("%Y-%m")
+
+        if key in monthly_totals:
+            monthly_totals[key]["total"] = float(expense["total"])
+
+    return Response({
+        "months": list(monthly_totals.values())
     })
