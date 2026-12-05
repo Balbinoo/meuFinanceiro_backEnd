@@ -1,20 +1,15 @@
-from datetime import date
-from decimal import Decimal
-
-import datetime
-from datetime import datetime
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
 
 from django.db.models.functions import TruncMonth
 from django.db.models import Sum,F
 from django.utils import timezone
 
-from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import IsAuthenticated
-from rest_framework.response import Response
+from datetime import date, datetime
+from decimal import Decimal
 
 from finance.models import Expense
-
-from datetime import date
 
 def subtract_months(date_value, months):
     month = date_value.month - months
@@ -156,17 +151,6 @@ def expectedVariableExpenses(request):
     return Response({
         "expected_variable_expense": expected_total,
     })
-
-from datetime import datetime
-
-from django.db.models import F
-
-from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import IsAuthenticated
-from rest_framework.response import Response
-
-from finance.models import Expense
-
 
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
