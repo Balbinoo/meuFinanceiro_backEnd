@@ -4,18 +4,18 @@ INSERT INTO finance_income
 (id, origin, type, amount, date, created_at, updated_at, deleted_at, account_id, user_id, category)
 VALUES
 (17, 'Brb', 'Fixed', 10547.00, '2026-05-15', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 3, 2, 'Salary'),
-(18, 'Bar do Bob', 'Fixed', 7005.00, '2026-05-18', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 4, 2, 'Freelance'),
+(18, 'Padaria Central', 'Variable', 385.50, '2026-05-18', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 4, 2, 'Sale'),
 (19, 'Brb', 'Fixed', 10547.00, '2026-06-15', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 3, 2, 'Salary'),
-(20, 'Bar do Bob', 'Fixed', 7005.00, '2026-06-18', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 4, 2, 'Freelance'),
+(20, 'Projeto de Design', 'Variable', 1240.00, '2026-06-18', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 4, 2, 'Freelance'),
 (21, 'Brb', 'Fixed', 10547.00, '2026-07-15', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 3, 2, 'Salary'),
-(22, 'Bar do Bob', 'Fixed', 7005.00, '2026-07-18', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 4, 2, 'Freelance'),
+(22, 'Aulas Particulares', 'Variable', 760.00, '2026-07-18', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 4, 2, 'Bonus'),
 (23, 'Brb', 'Fixed', 10547.00, '2026-08-15', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 3, 2, 'Salary'),
-(24, 'Bar do Bob', 'Fixed', 7005.00, '2026-08-18', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 4, 2, 'Freelance'),
+(24, 'Entrega de Encomendas', 'Variable', 512.75, '2026-08-18', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 4, 2, 'Cashback'),
 (25, 'Brb', 'Fixed', 10547.00, '2026-09-15', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 3, 2, 'Salary'),
-(26, 'Bar do Bob', 'Fixed', 7005.00, '2026-09-18', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 4, 2, 'Freelance'),
+(26, 'Consultoria', 'Variable', 1980.00, '2026-09-18', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 4, 2, 'Investments'),
 (27, 'Brb', 'Fixed', 10500.00, '2026-10-15', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 3, 2, 'Salary'),
-(28, 'Bar do Bob', 'Fixed', 7005.00, '2026-10-18', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 4, 2, 'Freelance'),
+(28, 'Venda de Móveis', 'Variable', 890.25, '2026-10-18', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 4, 2, 'Sale'),
 (29, 'Brb', 'Fixed', 10547.00, '2026-11-15', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 3, 2, 'Salary'),
-(30, 'Bar do Bob', 'Fixed', 7005.00, '2026-11-18', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 4, 2, 'Freelance'),
+(30, 'Trabalho de Fotografia', 'Variable', 1450.00, '2026-11-18', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 4, 2, 'Gift'),
 (31, 'Brb', 'Fixed', 10547.00, '2026-12-15', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 3, 2, 'Salary'),
-(32, 'Bar do Bob', 'Fixed', 7005.00, '2026-12-18', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 4, 2, 'Freelance');
+(32, 'Manutenção de Computadores', 'Variable', 675.00, '2026-12-18', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 4, 2, 'Other');
