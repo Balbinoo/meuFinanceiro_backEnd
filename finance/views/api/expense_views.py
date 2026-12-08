@@ -10,17 +10,7 @@ from datetime import date, datetime
 from decimal import Decimal
 
 from finance.models import Expense
-
-def subtract_months(date_value, months):
-    month = date_value.month - months
-    year = date_value.year
-
-    while month <= 0:
-        month += 12
-        year -= 1
-
-    return date(year, month, 1)
-
+from finance.utils.date_utils import subtract_months
 
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
@@ -193,21 +183,6 @@ def fixedExpenses(request):
     return Response({
         "fixed_expenses": list(expenses)
     })
-
-def subtract_months(date_value, months):
-    month = date_value.month - months
-    year = date_value.year
-
-    while month <= 0:
-        month += 12
-        year -= 1
-
-    while month > 12:
-        month -= 12
-        year += 1
-
-    return date(year, month, 1)
-
 
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])

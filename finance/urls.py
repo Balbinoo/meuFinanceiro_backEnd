@@ -12,6 +12,7 @@ from .views.crud.account_viewsets import AccountViewSet
 
 from .views.api.expense_views import expectedMonthExpenses, expectedFixedExpenses,expectedVariableExpenses,fixedExpenses,expensesByCategory, variableExpenses
 
+from .views.api.income_views import expectedFixedIncomes, expectedMonthIncomes, expectedVariableIncomes, incomeList
 
 from .views.api.dashboard_views import user_name, total_balance, total_accounts, monthly_income, monthly_expense, last_monthly_expense, last_monthly_income, last_monthly_expense, last_monthly_income, monthly_summary, expense_categories, recent_transactions, goals
 
@@ -59,11 +60,14 @@ urlpatterns = [
     path("expenses_page/expected_expenses/", expectedMonthExpenses, name="expectedMonthExpenses"),
     path("expenses_page/expected_fixed/",expectedFixedExpenses, name="expectedFixedExpenses"),
     path("expenses_page/expected_variable/",expectedVariableExpenses, name="expectedVariableExpenses"),
-
     path("expenses_page/fixed_expenses/",fixedExpenses, name="fixedExpenses"),
     path("expenses_page/expenses_by_category/",expensesByCategory, name="expensesByCategory"),
+    path("expenses_page/variable_expenses/",variableExpenses, name="variableExpenses"),
 
-   path("expenses_page/variable_expenses/",variableExpenses, name="variableExpenses")
+    path("income_page/expected_incomes/",expectedMonthIncomes,name="expectedMonthIncomes"),
+    path("income_page/expected_fixed/",expectedFixedIncomes,name="expectedFixedIncomes"),
+    path("income_page/expected_variable/",expectedVariableIncomes,name="expectedVariableIncomes"),
 
-
+    path("income_page/income_list/",incomeList,name="incomeList"),
 ]
+ 
