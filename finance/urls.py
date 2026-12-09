@@ -1,6 +1,6 @@
 from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import (
-    TokenObtainPairView, TokenRefreshView,
+    TokenObtainPairView,
 )
 from django.urls import path, include
 
@@ -9,6 +9,7 @@ from .views.crud.expense_viewsets import ExpenseViewSet
 from .views.crud.income_viewsets import IncomeViewSet
 from .views.crud.goal_viewsets import GoalViewSet
 from .views.crud.account_viewsets import AccountViewSet
+from . views.crud.investment_viewsets import InvestmentViewSet
 
 from .views.api.expense_views import expectedMonthExpenses, expectedFixedExpenses,expectedVariableExpenses,fixedExpenses,expensesByCategory, variableExpenses
 
@@ -26,6 +27,7 @@ router.register("incomes", IncomeViewSet, basename="income")
 router.register("goals", GoalViewSet, basename="goal")
 router.register("accounts", AccountViewSet, basename="account")
 router.register("users", UserViewSet, basename="user")
+router.register("investment", InvestmentViewSet, basename="investment")
 
 urlpatterns = [
     path("",include(router.urls)),

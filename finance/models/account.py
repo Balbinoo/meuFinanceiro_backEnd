@@ -8,7 +8,6 @@ class Account(models.Model):
         related_name="accounts",
     )
     name = models.CharField(max_length=100)
-    type = models.CharField(max_length=30)
     balance = models.DecimalField(max_digits=12, decimal_places=2, default=0)
 
     created_at = models.DateTimeField(auto_now_add=True)
