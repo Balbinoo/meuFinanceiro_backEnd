@@ -6,6 +6,8 @@ from django.db.models.functions import TruncMonth
 from django.utils import timezone
 from django.db.models import Sum
 from datetime import date, timedelta
+
+from finance.models.investment import Investment
 from ...models import Account, Income, Expense, Goal
 
 @api_view(["GET"])
@@ -19,15 +21,25 @@ def user_name(request):
 @permission_classes([IsAuthenticated])
 def total_balance(request):
 
-    total = Account.objects.filter(
+    investments = Investment.objects.filter(
+        account__user=request.user,
+        account__deleted_at__isnull=True,
+        deleted_at__isnull=True,
+    )
+
+    account_total = Account.objects.filter(
         user=request.user,
         deleted_at__isnull=True
     ).aggregate(
         total_balance=Sum("balance")
-    )
+    )["total_balance"] or 0
+
+    invested_total = investments.aggregate(
+        total_invested=Sum("invested")
+    )["total_invested"] or 0
 
     return Response({
-        "total_balance": total["total_balance"] or 0
+        "total_balance": account_total + invested_total
     })
 
 @api_view(["GET"])
