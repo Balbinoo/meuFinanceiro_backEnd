@@ -5,10 +5,10 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from django.db.models.functions import Coalesce
 from django.db.models import Q , Sum, Count
+from finance.models.investment import Investment
 from ...models import Account, Expense
 from django.db.models import DecimalField
 from decimal import Decimal
-
 
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
@@ -21,15 +21,76 @@ def get_total_balance_filtered(request):
         deleted_at__isnull=True
     )
 
+    investments = Investment.objects.filter(
+        account__user=request.user,
+        account__deleted_at__isnull=True,
+        deleted_at__isnull=True,
+    )
+
+    if account:
+        accounts = accounts.filter(name=account)
+        investments = investments.filter(account__name=account)
+
+    accounts_total = accounts.aggregate(
+        total_balance=Sum("balance")
+    )["total_balance"] or Decimal("0")
+
+    investments_total = investments.aggregate(
+        total_invested=Sum("invested")
+    )["total_invested"] or Decimal("0")
+
+    return Response({
+        "total_balance": accounts_total + investments_total
+    })
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def get_invested_balance_filtered(request):
+
+    account = request.query_params.get("account")
+
+    accounts = Account.objects.filter(
+        user=request.user,
+        deleted_at__isnull=True
+    )
+
+    investments = Investment.objects.filter(
+        account__user=request.user,
+        account__deleted_at__isnull=True,
+        deleted_at__isnull=True,
+    )
+
+    if account:
+        investments = investments.filter(account__name=account)
+
+    investments_total = investments.aggregate(
+        total_invested=Sum("invested")
+    )["total_invested"] or Decimal("0")
+
+    return Response({
+        "invested_balance": investments_total
+    })
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def get_available_balance_filtered(request):
+
+    account = request.query_params.get("account")
+
+    accounts = Account.objects.filter(
+        user=request.user,
+        deleted_at__isnull=True
+    )
+
     if account:
         accounts = accounts.filter(name=account)
 
-    total = accounts.aggregate(
+    accounts_total = accounts.aggregate(
         total_balance=Sum("balance")
-    )
+    )["total_balance"] or Decimal("0")
 
     return Response({
-        "total_balance": total["total_balance"] or 0
+        "available_balance": accounts_total
     })
 
 @api_view(["GET"])
