@@ -2,14 +2,14 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
-from django.db.models import Sum,F
+from django.db.models import Sum,F,Q
 from django.utils import timezone
 
 from datetime import date, datetime
 from decimal import Decimal
 
 from finance.utils.date_utils import subtract_months
-from finance.models import Income
+from finance.models import Income, Investment
 
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
@@ -96,7 +96,6 @@ def expectedFixedIncomes(request):
         "expected_fixed_income": expected_total,
     })
 
-
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
 def expectedVariableIncomes(request):
@@ -140,8 +139,6 @@ def expectedVariableIncomes(request):
         "expected_variable_income": expected_total,
     })
 
-
-
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
 def incomeList(request):
@@ -180,4 +177,133 @@ def incomeList(request):
 
     return Response({
         "income_list": list(incomes)
+    })
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def investmentsList(request):
+    account = request.query_params.get("account")
+    type = request.query_params.get("type")
+
+    investments = Investment.objects.filter(
+        account__user=request.user,
+        deleted_at__isnull=True,
+    )
+
+    if account:
+        investments = investments.filter(account__name=account)
+
+    if type:
+        investments = investments.filter(type=type)
+
+    investments = investments.values(
+        "name",
+        "type",
+        "invested",
+        account_name=F("account__name"),
+    ).order_by("-created_at")
+
+    return Response({
+        "investments_list": list(investments)
+    })
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def all_investment_types(request):
+    investment_type = (
+        Investment.objects
+        .filter(
+            account__user=request.user,
+            deleted_at__isnull=True,
+            type__isnull=False,
+        )
+        .values_list("type", flat=True)
+        .distinct()
+    )
+
+    return Response({
+        "investment_type_list": list(investment_type),
+    })
+
+@api_view(["GET"])
+@permission_classes({IsAuthenticated})
+def total_invested(request):
+    total = Investment.objects.filter(
+        account__user = request.user,
+        deleted_at__isnull=True,
+    ).aggregate(
+        total_invested= Sum("invested")
+    )
+
+    return Response({
+        "total_invested": total["total_invested"] or 0
+    })
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def investmentsListByType(request):
+
+    investments = Investment.objects.filter(
+        account__user=request.user,
+        account__deleted_at__isnull=True,
+        deleted_at__isnull=True,
+    )
+
+    investments = investments.values(
+        "type"
+    ).annotate(
+        invested=Sum("invested")
+    ).order_by("-invested")
+
+    return Response({
+        "investments_list_by_type": list(investments)
+    })
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def investmentsListByAccount(request):
+
+    investments = Investment.objects.filter(
+        account__user=request.user,
+        account__deleted_at__isnull=True,
+        deleted_at__isnull=True,
+    )
+
+    investments = investments.values(
+        account_name=F("account__name"),
+    ).annotate(
+        invested=Sum("invested")
+    ).order_by("-invested")
+
+    return Response({
+        "investments_list_by_account": list(investments)
+    })
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def month_total_fixed_variable(request):
+    today = timezone.localdate()
+
+    monthly_income = Income.objects.filter(
+        user=request.user,
+        deleted_at__isnull=True,
+        date__month=today.month,
+        date__year=today.year,
+    ).aggregate(
+        total=Sum("amount"),
+        fixed=Sum(
+            "amount",
+            filter=Q(type=Income.IncomeType.FIXED),
+        ),
+        variable=Sum(
+            "amount",
+            filter=Q(type=Income.IncomeType.VARIABLE),
+        ),
+    )
+
+    return Response({
+        "total": monthly_income["total"] or 0,
+        "fixed": monthly_income["fixed"] or 0,
+        "variable": monthly_income["variable"] or 0,
     })

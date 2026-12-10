@@ -13,13 +13,13 @@ from . views.crud.investment_viewsets import InvestmentViewSet
 
 from .views.api.expense_views import expectedMonthExpenses, expectedFixedExpenses,expectedVariableExpenses,fixedExpenses,expensesByCategory, variableExpenses
 
-from .views.api.income_views import expectedFixedIncomes, expectedMonthIncomes, expectedVariableIncomes, incomeList
+from .views.api.income_views import expectedFixedIncomes, expectedMonthIncomes, expectedVariableIncomes, all_investment_types, incomeList, investmentsList, investmentsListByAccount, investmentsListByType, month_total_fixed_variable, total_invested
 
 from .views.api.dashboard_views import user_name, total_balance, total_accounts, monthly_income, monthly_expense, last_monthly_expense, last_monthly_income, last_monthly_expense, last_monthly_income, monthly_summary, expense_categories, recent_transactions, goals
 
 from .views.api.transactions_views import  getIncomeFiltered, getExpenseFiltered, getAllTransactions, get_accounts_list,get_last_five_months,get_all_categories
 
-from .views.api.economy_views import  get_total_balance_filtered, get_top_expenses, get_expense_categories_filter
+from .views.api.economy_views import  get_available_balance_filtered, get_invested_balance_filtered, get_total_balance_filtered, get_top_expenses, get_expense_categories_filter
 
 router = DefaultRouter()
 router.register("expenses", ExpenseViewSet, basename="expense")
@@ -55,7 +55,9 @@ urlpatterns = [
     path("transactions/income_filtered/",getIncomeFiltered,name="getIncomeFiltered"),
     path("transactions/expense_filtered/",getExpenseFiltered,name="getExpenseFiltered"),
 
-    path("economy/balance_filtered/", get_total_balance_filtered, name="total_balance_filtered"),
+    path("economy/total_balance_filtered/", get_total_balance_filtered, name="total_balance_filtered"),
+    path("economy/invested_balance_filtered/", get_invested_balance_filtered, name="invested_balance_filtered"),
+    path("economy/available_balance_filtered/", get_available_balance_filtered, name="available_balance_filtered"),
     path("economy/expense_categories/",get_expense_categories_filter, name="get_expense_categories_filter"),
     path("economy/top_expenses/",get_top_expenses, name="get_top_expenses"),
 
@@ -69,7 +71,15 @@ urlpatterns = [
     path("income_page/expected_incomes/",expectedMonthIncomes,name="expectedMonthIncomes"),
     path("income_page/expected_fixed/",expectedFixedIncomes,name="expectedFixedIncomes"),
     path("income_page/expected_variable/",expectedVariableIncomes,name="expectedVariableIncomes"),
-
     path("income_page/income_list/",incomeList,name="incomeList"),
+    path("income_page/investments_list/",investmentsList,name="investmentsList"),
+    path("income_page/investment_types/",all_investment_types,name="all_investment_types"),
+    path("income_page/total_invested/",total_invested,name="total_invested"),
+    path("income_page/investments_list_by_type/",investmentsListByType,name="investmentsListByType"),
+    path("income_page/investments_list_by_account/",investmentsListByAccount,name="investmentsListByAccount"),
+   path("income_page/income_total_fixed_variable/",month_total_fixed_variable,name="month_total_fixed_variable"),
+ 
+
+
 ]
  
