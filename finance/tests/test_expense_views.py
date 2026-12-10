@@ -28,7 +28,6 @@ class TestExpectedMonthExpenses:
         self.account1 = Account.objects.create(
             user=self.user,
             name="Banco do Brasil",
-            type="Banco",
             balance=10000,
         )
 
@@ -47,7 +46,6 @@ class TestExpectedMonthExpenses:
             account = Account.objects.create(
                 user=user,
                 name="Outra conta",
-                type="Banco",
                 balance=10000,
             )
 
@@ -187,7 +185,6 @@ class TestExpectedFixedExpenses:
         self.account1 = Account.objects.create(
             user=self.user,
             name="Banco do Brasil",
-            type="Banco",
             balance=10000,
         )
 
@@ -206,7 +203,6 @@ class TestExpectedFixedExpenses:
             account = Account.objects.create(
                 user=user,
                 name="Outra conta",
-                type="Banco",
                 balance=10000,
             )
 
@@ -371,7 +367,6 @@ class TestExpectedVariableExpenses:
         self.account1 = Account.objects.create(
             user=self.user,
             name="Banco do Brasil",
-            type="Banco",
             balance=10000,
         )
 
@@ -390,7 +385,6 @@ class TestExpectedVariableExpenses:
             account = Account.objects.create(
                 user=user,
                 name="Outra conta",
-                type="Banco",
                 balance=10000,
             )
 
@@ -555,7 +549,6 @@ class TestFixedExpenses:
         self.account1 = Account.objects.create(
             user=self.user,
             name="Banco do Brasil",
-            type="Banco",
             balance=10000,
         )
 
@@ -577,7 +570,6 @@ class TestFixedExpenses:
             account = Account.objects.create(
                 user=user,
                 name="Outra conta",
-                type="Banco",
                 balance=10000,
             )
 
@@ -771,7 +763,6 @@ class TestExpensesByCategory:
         self.account1 = Account.objects.create(
             user=self.user,
             name="Banco do Brasil",
-            type="Banco",
             balance=10000,
         )
 
@@ -790,7 +781,6 @@ class TestExpensesByCategory:
             account = Account.objects.create(
                 user=user,
                 name="Outra conta",
-                type="Banco",
                 balance=10000,
             )
 
@@ -1001,7 +991,6 @@ class TestVariableExpenses:
         self.account1 = Account.objects.create(
             user=self.user,
             name="Banco do Brasil",
-            type="Banco",
             balance=10000,
         )
 
@@ -1020,7 +1009,6 @@ class TestVariableExpenses:
             account = Account.objects.create(
                 user=user,
                 name="Outra conta",
-                type="Banco",
                 balance=10000,
             )
 

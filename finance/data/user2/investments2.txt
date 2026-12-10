@@ -1,5 +1,5 @@
 INSERT INTO finance_investment
-(id, name, type, amount, created_at, updated_at, deleted_at, account_id)
+(id, name, type, invested, created_at, updated_at, deleted_at, account_id)
 VALUES
 (10, 'CDB Banco do Brasil', 'Fixed Income', 2000.00, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 3),
 (11, 'Tesouro Selic', 'Fixed Income', 1500.00, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 3),

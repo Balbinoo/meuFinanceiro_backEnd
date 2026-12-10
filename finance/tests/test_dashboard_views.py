@@ -68,14 +68,12 @@ class TestTotalBalance:
         Account.objects.create(
             user=self.user,
             name="Conta Corrente",
-            type="Checking",
             balance=Decimal("50000.00"),
         )
 
         Account.objects.create(
             user=self.user,
             name="Poupança",
-            type="Savings",
             balance=Decimal("30000.00"),
         )
 
@@ -113,14 +111,12 @@ class TestTotalAccounts:
         Account.objects.create(
             user=self.user,
             name="Conta Corrente",
-            type="Checking",
             balance=Decimal("50000.00"),
         )
 
         Account.objects.create(
             user=self.user,
             name="Poupança",
-            type="Savings",
             balance=Decimal("30000.00"),
         )
 
@@ -157,7 +153,6 @@ class TestMonthlyIncome:
         account = Account.objects.create(
             user=self.user,
             name="Conta Corrente",
-            type="Checking",
             balance=Decimal("50000.00"),
         )
         Income.objects.create(
@@ -204,7 +199,6 @@ class TestMonthlyExpense:
         account = Account.objects.create(
             user=self.user,
             name="Conta Corrente",
-            type="Checking",
             balance=Decimal("50000.00"),
         )
         Expense.objects.create(
@@ -254,7 +248,6 @@ class TestLastMonthlyExpense:
         account = Account.objects.create(
             user=self.user,
             name="Conta Corrente",
-            type="Checking",
             balance=Decimal("50000.00"),
         )
         last_month = timezone.localdate().replace(day=1) - timedelta(days=1)
@@ -314,7 +307,6 @@ class TestLastMonthlyIncome:
         account = Account.objects.create(
             user=self.user,
             name="Conta Corrente",
-            type="Checking",
             balance=Decimal("50000.00"),
         )
         last_month = timezone.localdate().replace(day=1) - timedelta(days=1)
@@ -373,7 +365,6 @@ class TestLastMonthlySummary:
         account = Account.objects.create(
             user=self.user,
             name="Conta Corrente",
-            type="Checking",
             balance=Decimal("50000.00"),
         )
         last_month = timezone.localdate().replace(day=1) - timedelta(days=1)
@@ -423,7 +414,6 @@ class TestExpenseCategories:
         self.account = Account.objects.create(
             user=self.user,
             name="Conta Corrente",
-            type="Checking",
             balance=Decimal("50000.00"),
         )
         self.client.force_authenticate(user=self.user)
@@ -486,7 +476,6 @@ class TestRecentTransactions:
         self.account = Account.objects.create(
             user=self.user,
             name="Conta Corrente",
-            type="Checking",
             balance=Decimal("50000.00"),
         )
         self.client.force_authenticate(user=self.user)
@@ -565,7 +554,6 @@ class TestRecentTransactions:
         other_account = Account.objects.create(
             user=other_user,
             name="Outra conta",
-            type="Checking",
             balance=Decimal("0.00"),
         )
         Expense.objects.create(

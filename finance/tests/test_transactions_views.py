@@ -21,7 +21,6 @@ class TestGetAllTransactions:
         self.account = Account.objects.create(
             user=self.user,
             name="Nubank",
-            type="Banco",
             balance=10000,
         )
 
@@ -127,7 +126,6 @@ class TestGetAllTransactions:
         outra_conta = Account.objects.create(
             user=self.user,
             name="Inter",
-            type="Banco",
             balance=5000,
         )
 
@@ -351,7 +349,6 @@ class TestGetAllTransactions:
         outra_conta = Account.objects.create(
             user=outro_usuario,
             name="Outra conta",
-            type="Banco",
             balance=1000,
         )
 
@@ -406,7 +403,6 @@ class TestGetExpenseFiltered:
         self.account = Account.objects.create(
             user=self.user,
             name="Banco do Brasil",
-            type="Banco",
             balance=10000,
         )
 
@@ -427,7 +423,6 @@ class TestGetExpenseFiltered:
             account = Account.objects.create(
                 user=user,
                 name="Outra conta",
-                type="Banco",
                 balance=1000,
             )
 
@@ -515,7 +510,6 @@ class TestGetIncomeFiltered:
         self.account = Account.objects.create(
             user=self.user,
             name="Banco do Brasil",
-            type="Banco",
             balance=10000,
         )
 
@@ -536,7 +530,6 @@ class TestGetIncomeFiltered:
             account = Account.objects.create(
                 user=user,
                 name="Outra conta",
-                type="Banco",
                 balance=1000,
             )
 
@@ -631,13 +624,11 @@ class TestGetAccountList:
         Account.objects.create(
             user=self.user,
             name="Banco do Brasil",
-            type="Banco",
             balance=Decimal("10000.00"),
         )
         Account.objects.create(
             user=self.user,
             name="Caixa",
-            type="Banco",
             balance=Decimal("5000.00"),
         )
 
@@ -752,7 +743,6 @@ class TestGetAllCategories:
         account = Account.objects.create(
         user=self.user,
         name="Banco do Brasil",
-        type="Banco",
         balance=10000,
     )
 

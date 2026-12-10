@@ -6,6 +6,9 @@ class Investment(models.Model):
         FIXED_INCOME = "Fixed Income", "Fixed Income"
         VARIABLE_INCOME = "Variable Income", "Variable Income"
         FUNDS = "Funds", "Funds"
+        REAL_ESTATE = "Real Estate", "Real Estate"
+        CRYPTOCURRENCY = "Cryptocurrency", "Cryptocurrency"
+        COMMODITIES = "Commodities", "Commodities"
         OTHER = "Other", "Other"
 
     account = models.ForeignKey(

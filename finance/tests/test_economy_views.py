@@ -24,14 +24,12 @@ class TestGetTotalBalanceFiltered:
         self.account1 = Account.objects.create(
             user=self.user,
             name="Banco do Brasil",
-            type="Banco",
             balance=10000,
         )
 
         self.account2 = Account.objects.create(
             user=self.user,
             name="Nubank",
-            type="Banco",
             balance=5000,
         )
 
@@ -74,7 +72,6 @@ class TestGetTotalBalanceFiltered:
         Account.objects.create(
             user=another_user,
             name="Conta de outro usuário",
-            type="Banco",
             balance=80000,
         )
 
@@ -109,14 +106,12 @@ class TestGetTopExpenses:
         self.account = Account.objects.create(
             user=self.user,
             name="Banco do Brasil",
-            type="Banco",
             balance=10000,
         )
 
         self.account2 = Account.objects.create(
             user=self.user,
             name="Nubank",
-            type="Banco",
             balance=5000,
         )
 
@@ -315,7 +310,6 @@ class TestGetTopExpenses:
         another_account = Account.objects.create(
             user=another_user,
             name="Outra conta",
-            type="Banco",
             balance=80000,
         )
 
@@ -385,14 +379,12 @@ class TestGetExpenseCategoriesFilter:
         self.account = Account.objects.create(
             user=self.user,
             name="Banco do Brasil",
-            type="Banco",
             balance=10000,
         )
 
         self.account2 = Account.objects.create(
             user=self.user,
             name="Nubank",
-            type="Banco",
             balance=5000,
         )
 
@@ -584,7 +576,6 @@ class TestGetExpenseCategoriesFilter:
         another_account = Account.objects.create(
             user=another_user,
             name="Outra conta",
-            type="Banco",
             balance=80000,
         )
 
