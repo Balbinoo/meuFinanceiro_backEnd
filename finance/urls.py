@@ -77,9 +77,8 @@ urlpatterns = [
     path("income_page/total_invested/",total_invested,name="total_invested"),
     path("income_page/investments_list_by_type/",investmentsListByType,name="investmentsListByType"),
     path("income_page/investments_list_by_account/",investmentsListByAccount,name="investmentsListByAccount"),
-   path("income_page/income_total_fixed_variable/",month_total_fixed_variable,name="month_total_fixed_variable"),
+    path("income_page/income_total_fixed_variable/",month_total_fixed_variable,name="month_total_fixed_variable"),
  
-
 
 ]
  

@@ -16,6 +16,7 @@ class TestGetTotalBalanceFiltered:
 
         self.user = User.objects.create_user(
             username="Testes",
+            email="teste@email.com",
             password="teste12345",
         )
 
@@ -34,7 +35,7 @@ class TestGetTotalBalanceFiltered:
         )
 
     def test_should_return_total_balance_of_authenticated_user(self):
-        response = self.client.get("/api/economy/balance_filtered/")
+        response = self.client.get("/api/economy/total_balance_filtered/")
 
         assert response.status_code == 200
         assert response.data == {
@@ -43,7 +44,7 @@ class TestGetTotalBalanceFiltered:
 
     def test_should_return_balance_filtered_by_account(self):
         response = self.client.get(
-            "/api/economy/balance_filtered/",
+            "/api/economy/total_balance_filtered/",
             {"account": "Banco do Brasil"},
         )
 
@@ -55,7 +56,7 @@ class TestGetTotalBalanceFiltered:
     def test_should_return_zero_when_user_has_no_accounts(self):
         Account.objects.filter(user=self.user).delete()
 
-        response = self.client.get("/api/economy/balance_filtered/")
+        response = self.client.get("/api/economy/total_balance_filtered/")
 
         assert response.status_code == 200
         assert response.data == {
@@ -75,7 +76,7 @@ class TestGetTotalBalanceFiltered:
             balance=80000,
         )
 
-        response = self.client.get("/api/economy/balance_filtered/")
+        response = self.client.get("/api/economy/total_balance_filtered/")
 
         assert response.status_code == 200
         assert response.data == {
@@ -85,7 +86,7 @@ class TestGetTotalBalanceFiltered:
     def test_should_require_authentication(self):
         self.client.force_authenticate(user=None)
 
-        response = self.client.get("/api/economy/balance_filtered/")
+        response = self.client.get("/api/economy/total_balance_filtered/")
 
         assert response.status_code == 401
 
