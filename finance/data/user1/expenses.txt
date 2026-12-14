@@ -135,6 +135,8 @@ INSERT INTO finance_expense VALUES (62, 'Posto Shell', 'Abastecimento de combust
 INSERT INTO finance_expense VALUES (63, 'Restaurante Madero', 'Jantar com amigos', 'Food', 'Variable', '2026-05-27', 128.50, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 1, 1);
 
 
+##########
+
 INSERT INTO finance_expense VALUES (64, 'Atacadão', 'Compras do supermercado', 'Food', 'Variable', '2026-11-02', 425.80, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 1, 1);
 
 INSERT INTO finance_expense VALUES (65, 'Uber', 'Corridas durante a semana', 'Transport', 'Variable', '2026-11-04', 92.50, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, NULL, 1, 1);

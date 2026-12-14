@@ -6,3 +6,4 @@ from .expense_serializers import ExpenseSerializer
 from .income_serializers import IncomeSerializer
 from .goal_serializers import GoalSerializer
 from .register_serializers import RegisterSerializer
+from .accountHistory_serializers import AccountHistorySerializer

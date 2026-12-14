@@ -3,7 +3,7 @@ from decimal import Decimal
 from django.contrib.auth import get_user_model
 from django.utils import timezone
 from rest_framework.test import APIClient
-from finance.models import Account, Expense
+from finance.models import Account, Expense, Investment
 from datetime import date
 
 User = get_user_model()
@@ -89,6 +89,229 @@ class TestGetTotalBalanceFiltered:
         response = self.client.get("/api/economy/total_balance_filtered/")
 
         assert response.status_code == 401
+
+@pytest.mark.django_db
+class TestGetInvestedBalanceFiltered:
+
+    def setup_method(self):
+        self.user = User.objects.create_user(
+            username="Testes",
+            email="testes@email.com",
+            password="teste123"
+        )
+
+        self.account = Account.objects.create(
+            user=self.user,
+            name="Banco do Brasil",
+            balance=Decimal("10000.00")
+        )
+
+        self.client = APIClient()
+        self.client.force_authenticate(user=self.user)
+
+        self.url = "/api/economy/invested_balance_filtered/"
+
+    def create_investment(
+        self,
+        name,
+        invested,
+        user=None,
+        account=None,
+        deleted_at=None
+    ):
+        user = user or self.user
+
+        if account is None:
+            if user == self.user:
+                account = self.account
+            else:
+                account = Account.objects.create(
+                    user=user,
+                    name="Outra conta",
+                    balance=Decimal("10000.00")
+                )
+
+        return Investment.objects.create(
+            account=account,
+            name=name,
+            type=Investment.InvestmentType.FIXED_INCOME,
+            invested=Decimal(str(invested)),
+            deleted_at=deleted_at
+        )
+
+    def test_returns_total_invested_balance(self):
+        self.create_investment("CDB", 1000)
+        self.create_investment("Tesouro Direto", 2000)
+        self.create_investment("Ações", 3000)
+
+        response = self.client.get(self.url)
+
+        assert response.status_code == 200
+        assert response.data["invested_balance"] == Decimal("6000.00")
+
+    def test_returns_zero_without_investments(self):
+        response = self.client.get(self.url)
+
+        assert response.status_code == 200
+        assert response.data["invested_balance"] == Decimal("0")
+
+    def test_filters_investments_by_account(self):
+        another_account = Account.objects.create(
+            user=self.user,
+            name="Nubank",
+            balance=Decimal("5000.00")
+        )
+
+        self.create_investment(
+            "CDB Banco do Brasil",
+            1000,
+            account=self.account
+        )
+
+        self.create_investment(
+            "CDB Nubank",
+            3000,
+            account=another_account
+        )
+
+        response = self.client.get(
+            self.url,
+            {"account": "Nubank"}
+        )
+
+        assert response.status_code == 200
+        assert response.data["invested_balance"] == Decimal("3000.00")
+
+    def test_returns_zero_for_account_without_investments(self):
+        response = self.client.get(
+            self.url,
+            {"account": "Conta inexistente"}
+        )
+
+        assert response.status_code == 200
+        assert response.data["invested_balance"] == Decimal("0")
+
+    def test_ignores_other_users_investments(self):
+        self.create_investment("Meu CDB", 1000)
+
+        other_user = User.objects.create_user(
+            username="OutroUsuario",
+            email="outro@email.com",
+            password="teste123"
+        )
+
+        self.create_investment(
+            "CDB de outro usuário",
+            9000,
+            user=other_user
+        )
+
+        response = self.client.get(self.url)
+
+        assert response.status_code == 200
+        assert response.data["invested_balance"] == Decimal("1000.00")
+
+    def test_requires_authentication(self):
+        client = APIClient()
+
+        response = client.get(self.url)
+
+        assert response.status_code == 401
+
+@pytest.mark.django_db
+class TestGetAvailableBalanceFiltered:
+
+    def setup_method(self):
+        self.user = User.objects.create_user(
+            username="Testes",
+            email="testes@email.com",
+            password="teste123"
+        )
+
+        self.account = Account.objects.create(
+            user=self.user,
+            name="Banco do Brasil",
+            balance=Decimal("10000.00")
+        )
+
+        self.client = APIClient()
+        self.client.force_authenticate(user=self.user)
+
+        self.url = "/api/economy/available_balance_filtered/"
+
+    def create_account(
+        self,
+        name,
+        balance,
+        user=None,
+        deleted_at=None
+    ):
+        user = user or self.user
+
+        return Account.objects.create(
+            user=user,
+            name=name,
+            balance=Decimal(str(balance)),
+            deleted_at=deleted_at
+        )
+
+    def test_returns_total_available_balance(self):
+        self.create_account("Nubank", 5000)
+        self.create_account("Inter", 3000)
+
+        response = self.client.get(self.url)
+
+        assert response.status_code == 200
+        assert response.data["available_balance"] == Decimal("18000.00")
+
+    def test_returns_zero_without_accounts(self):
+        self.account.delete()
+
+        response = self.client.get(self.url)
+
+        assert response.status_code == 200
+        assert response.data["available_balance"] == Decimal("0")
+
+    def test_filters_available_balance_by_account(self):
+        self.create_account("Nubank", 5000)
+        self.create_account("Inter", 3000)
+
+        response = self.client.get(
+            self.url,
+            {"account": "Nubank"}
+        )
+
+        assert response.status_code == 200
+        assert response.data["available_balance"] == Decimal("5000.00")
+
+
+    def test_ignores_other_users_accounts(self):
+        self.create_account("Nubank", 5000)
+
+        other_user = User.objects.create_user(
+            username="OutroUsuario",
+            email="outro@email.com",
+            password="teste123"
+        )
+
+        self.create_account(
+            "Conta de outro usuário",
+            9000,
+            user=other_user
+        )
+
+        response = self.client.get(self.url)
+
+        assert response.status_code == 200
+        assert response.data["available_balance"] == Decimal("15000.00")
+
+    def test_requires_authentication(self):
+        client = APIClient()
+
+        response = client.get(self.url)
+
+        assert response.status_code == 401
+
 
 @pytest.mark.django_db
 class TestGetTopExpenses:
