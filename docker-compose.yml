@@ -1,40 +1,48 @@
 services:
   postgres_meufinanceiro:
-    image: postgres:16
     container_name: meufinanceiro_postgres
+    image: postgres:16
     restart: unless-stopped
     environment:
-      POSTGRES_DB: meufinanceiro_postgres
-      POSTGRES_USER: Rodrigo
-      POSTGRES_PASSWORD: "475869"
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:${DB_PORT}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U Rodrigo -d meufinanceiro_postgres"]
+      test:
+        ["CMD-SHELL", 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
       interval: 5s
       timeout: 5s
       retries: 5
+    networks:
+      - meufinanceiro_network
 
   backend_meufinanceiro:
-    build: .
     container_name: meufinanceiro_backend
+    build: .
     restart: unless-stopped
     command: python manage.py runserver 0.0.0.0:8000
     volumes:
       - .:/app
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     environment:
-      DB_NAME: meufinanceiro_postgres
-      DB_USER: Rodrigo
-      DB_PASSWORD: "475869"
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
       DB_HOST: postgres_meufinanceiro
       DB_PORT: 5432
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY}
+      DJANGO_DEBUG: ${DJANGO_DEBUG}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS}
     depends_on:
       postgres_meufinanceiro:
         condition: service_healthy
+    networks:
+      - meufinanceiro_network
 
   adminer_meufinanceiro:
     container_name: meufinanceiro_adminer
@@ -43,10 +51,16 @@ services:
     environment:
       ADMINER_DEFAULT_SERVER: postgres_meufinanceiro
     ports:
-      - "13310:8080"
+      - "127.0.0.1:13310:8080"
     depends_on:
-      - postgres_meufinanceiro
+      postgres_meufinanceiro:
+        condition: service_healthy
+    networks:
+      - meufinanceiro_network
 
 volumes:
   postgres_data:
-  #pgadmin_data:
+
+networks:
+  meufinanceiro_network:
+    driver: bridge
