@@ -3,6 +3,13 @@ venv/
 .venv/
 env/
 
+# Virtual environment files
+bin/
+lib/
+lib64/
+/lib64
+pyvenv.cfg
+
 # Variáveis de ambiente e segredos
 .env
 .env.*

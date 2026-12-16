@@ -4,6 +4,8 @@ from rest_framework_simplejwt.views import (
 )
 from django.urls import path, include
 
+from finance.views.api.evolution_views import getAllIncomeExpenses
+
 from .views.crud.user_viewsets import UserViewSet, RegisterView
 from .views.crud.expense_viewsets import ExpenseViewSet
 from .views.crud.income_viewsets import IncomeViewSet
@@ -79,6 +81,7 @@ urlpatterns = [
     path("income_page/investments_list_by_account/",investmentsListByAccount,name="investmentsListByAccount"),
     path("income_page/income_total_fixed_variable/",month_total_fixed_variable,name="month_total_fixed_variable"),
  
-
+    path("evolution_page/all_income_expense/",getAllIncomeExpenses,name="getAllIncomeExpenses"),
+ 
 ]
  
