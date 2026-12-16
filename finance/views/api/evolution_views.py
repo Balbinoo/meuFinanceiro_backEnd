@@ -7,6 +7,13 @@ from django.db.models.functions import TruncDate
 
 from ...models import Income, Expense, AccountHistory
 
+from decimal import Decimal
+
+from django.utils import timezone
+
+from finance.utils.date_utils import subtract_months
+
+
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
 def getAllIncomeExpenses(request):
@@ -144,4 +151,58 @@ def getAllNetGrowth(request):
 
     return Response({
         "net_growth": list(net_growth.values())
+    })
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def getCalculateAverage(request):
+
+    # Período: 12 meses completos anteriores ao mês atual
+    current_month = timezone.localdate().replace(day=1)
+    start_date = subtract_months(current_month, 12)
+
+    number_of_months = 12
+
+    # Total de receitas no período
+    total_income = (
+        Income.objects.filter(
+            user=request.user,
+            deleted_at__isnull=True,
+            date__gte=start_date,
+            date__lt=current_month,
+        ).aggregate(total=Sum("amount"))["total"]
+        or Decimal("0.00")
+    )
+
+    # Total de despesas no período
+    total_expenses = (
+        Expense.objects.filter(
+            user=request.user,
+            deleted_at__isnull=True,
+            date__gte=start_date,
+            date__lt=current_month,
+        ).aggregate(total=Sum("amount"))["total"]
+        or Decimal("0.00")
+    )
+
+    # Medias mensais
+    average_monthly_income = total_income / number_of_months
+    average_monthly_expenses = total_expenses / number_of_months
+
+    average_monthly_savings = (
+        total_income - total_expenses
+    ) / number_of_months
+
+    # Percentual total economizado em relação à receita
+    saving_rate = (
+        ((total_income - total_expenses) / total_income) * 100
+        if total_income > 0
+        else Decimal("0.00")
+    )
+
+    return Response({
+        "average_monthly_income": round(average_monthly_income, 2),
+        "average_monthly_expenses": round(average_monthly_expenses, 2),
+        "average_monthly_savings": round(average_monthly_savings, 2),
+        "saving_rate": round(saving_rate, 2),
     })
