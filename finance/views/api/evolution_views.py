@@ -3,7 +3,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
 from django.db.models import Sum
-from django.db.models.functions import TruncDate
+from django.db.models.functions import TruncDate,TruncMonth
 
 from ...models import Income, Expense, AccountHistory
 
@@ -12,7 +12,6 @@ from decimal import Decimal
 from django.utils import timezone
 
 from finance.utils.date_utils import subtract_months
-
 
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
@@ -157,43 +156,61 @@ def getAllNetGrowth(request):
 @permission_classes([IsAuthenticated])
 def getCalculateAverage(request):
 
-    # Período: 12 meses completos anteriores ao mês atual
     current_month = timezone.localdate().replace(day=1)
     start_date = subtract_months(current_month, 12)
 
-    number_of_months = 12
+    incomes = Income.objects.filter(
+        user=request.user,
+        deleted_at__isnull=True,
+        date__gte=start_date,
+        date__lt=current_month,
+    )
 
-    # Total de receitas no período
+    expenses = Expense.objects.filter(
+        user=request.user,
+        deleted_at__isnull=True,
+        date__gte=start_date,
+        date__lt=current_month,
+    )
+
     total_income = (
-        Income.objects.filter(
-            user=request.user,
-            deleted_at__isnull=True,
-            date__gte=start_date,
-            date__lt=current_month,
-        ).aggregate(total=Sum("amount"))["total"]
+        incomes.aggregate(total=Sum("amount"))["total"]
         or Decimal("0.00")
     )
 
-    # Total de despesas no período
     total_expenses = (
-        Expense.objects.filter(
-            user=request.user,
-            deleted_at__isnull=True,
-            date__gte=start_date,
-            date__lt=current_month,
-        ).aggregate(total=Sum("amount"))["total"]
+        expenses.aggregate(total=Sum("amount"))["total"]
         or Decimal("0.00")
     )
 
-    # Medias mensais
-    average_monthly_income = total_income / number_of_months
-    average_monthly_expenses = total_expenses / number_of_months
+    # Conta os meses distintos com pelo menos uma movimentação.
+    income_months = incomes.annotate(
+        month=TruncMonth("date")
+    ).values("month")
 
-    average_monthly_savings = (
-        total_income - total_expenses
-    ) / number_of_months
+    expense_months = expenses.annotate(
+        month=TruncMonth("date")
+    ).values("month")
 
-    # Percentual total economizado em relação à receita
+    months_with_data = set(
+        income_months.values_list("month", flat=True)
+    ) | set(
+        expense_months.values_list("month", flat=True)
+    )
+
+    number_of_months = len(months_with_data)
+
+    if number_of_months > 0:
+        average_monthly_income = total_income / number_of_months
+        average_monthly_expenses = total_expenses / number_of_months
+        average_monthly_savings = (
+            total_income - total_expenses
+        ) / number_of_months
+    else:
+        average_monthly_income = Decimal("0.00")
+        average_monthly_expenses = Decimal("0.00")
+        average_monthly_savings = Decimal("0.00")
+
     saving_rate = (
         ((total_income - total_expenses) / total_income) * 100
         if total_income > 0
@@ -205,8 +222,8 @@ def getCalculateAverage(request):
         "average_monthly_expenses": round(average_monthly_expenses, 2),
         "average_monthly_savings": round(average_monthly_savings, 2),
         "saving_rate": round(saving_rate, 2),
+        "months_count": number_of_months,
     })
-
 
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
