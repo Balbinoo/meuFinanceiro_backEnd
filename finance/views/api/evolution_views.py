@@ -206,3 +206,101 @@ def getCalculateAverage(request):
         "average_monthly_savings": round(average_monthly_savings, 2),
         "saving_rate": round(saving_rate, 2),
     })
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def getAverageSpendingByCategory(request):
+
+    current_month = timezone.localdate().replace(day=1)
+    start_date = subtract_months(current_month, 12)
+
+    number_of_months = 12
+
+    expenses_by_category = (
+        Expense.objects.filter(
+            user=request.user,
+            deleted_at__isnull=True,
+            date__gte=start_date,
+            date__lt=current_month,
+        )
+        .values("category")
+        .annotate(total_spending=Sum("amount"))
+        .order_by("-total_spending")
+    )
+
+    average_spending = []
+
+    for item in expenses_by_category:
+        average = item["total_spending"] / number_of_months
+
+        average_spending.append({
+            "category": item["category"],
+            "average_spending": round(average, 2),
+        })
+
+    return Response({
+        "average_spending_by_category": average_spending
+    })
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def getAverageNetGrowthByAccount(request):
+    account_history = (
+        AccountHistory.objects
+        .filter(
+            account__user=request.user,
+            account__deleted_at__isnull=True,
+            deleted_at__isnull=True,
+        )
+        .values(
+            "account_id",
+            "account__name",
+            "reference_date",
+            "balance",
+        )
+        .order_by("account_id", "reference_date")
+    )
+
+    growth_by_account = {}
+
+    for item in account_history:
+        account_id = item["account_id"]
+
+        if account_id not in growth_by_account:
+            growth_by_account[account_id] = {
+                "account_id": account_id,
+                "account_name": item["account__name"],
+                "previous_balance": None,
+                "total_growth": Decimal("0.00"),
+                "months_count": 0,
+            }
+
+        account = growth_by_account[account_id]
+        current_balance = item["balance"]
+
+        if account["previous_balance"] is not None:
+            growth = current_balance - account["previous_balance"]
+
+            account["total_growth"] += growth
+            account["months_count"] += 1
+
+        account["previous_balance"] = current_balance
+
+    average_growth = []
+
+    for account in growth_by_account.values():
+        average = (
+            account["total_growth"] / account["months_count"]
+            if account["months_count"] > 0
+            else Decimal("0.00")
+        )
+
+        average_growth.append({
+            "account_name": account["account_name"],
+            "average_growth": round(average, 2),
+        })
+
+    return Response({
+        "average_net_growth_by_account": average_growth
+    })

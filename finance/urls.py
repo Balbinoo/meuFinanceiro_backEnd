@@ -4,7 +4,7 @@ from rest_framework_simplejwt.views import (
 )
 from django.urls import path, include
 
-from finance.views.api.evolution_views import getAllExpensesByCategory, getAllIncomeExpenses, getAllNetGrowth, getCalculateAverage
+from finance.views.api.evolution_views import getAllExpensesByCategory, getAllIncomeExpenses, getAllNetGrowth, getAverageSpendingByCategory, getCalculateAverage,getAverageNetGrowthByAccount
 
 from .views.crud.user_viewsets import UserViewSet, RegisterView
 from .views.crud.expense_viewsets import ExpenseViewSet
@@ -85,6 +85,9 @@ urlpatterns = [
     path("evolution_page/all_expenses_category/",getAllExpensesByCategory,name="getAllExpensesByCategory"),
     path("evolution_page/all_account_growth/",getAllNetGrowth,name="getAllNetGrowth"),
     path("evolution_page/calculate_average/",getCalculateAverage,name="getCalculateAverage"),
+    path("evolution_page/average_by_category/",getAverageSpendingByCategory,name="getAverageSpendingByCategory"),
+    path("evolution_page/average_growth_by_account/",getAverageNetGrowthByAccount,name="getAverageNetGrowthByAccount"),
+
 
 ]
  
